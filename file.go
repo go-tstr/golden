@@ -162,6 +162,9 @@ func EqualWithDiff(t T, expected, actual string, msgAndArgs ...interface{}) (ok 
 // PrettyJSON formats the JSON string using the pretty package.
 // This is useful for making the JSON more readable in the golden file
 // also provides cleaner diffs when comparing JSON files.
+// prettyOptions keeps every object on its own lines so diffs stay granular.
+var prettyOptions = &pretty.Options{Width: -1, Indent: "  "}
+
 func PrettyJSON(t T, data string) string {
-	return string(pretty.Pretty([]byte(data)))
+	return string(pretty.PrettyOptions([]byte(data), prettyOptions))
 }
